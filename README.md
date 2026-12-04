@@ -1,7 +1,8 @@
-# Secure Gym Class Booking System
+# GymBook – Secure Gym Class Booking System
 
-GymBook is a web application for booking gym classes, Members book places on classes, trainers manage their own timetable, and administrators manage users and review security events. Security is treated as a requirement in every phase: requirements, design, implementation and testing.
+GymBook is a web application for booking gym classes, built for the Secure Web Development module (MSc Cybersecurity, National College of Ireland). Members book places on classes, trainers manage their own timetable, and administrators manage users and review security events. Security is treated as a requirement in every phase: requirements, design, implementation and testing.
 
+> **Report:** add your report link · **Video:** add your unlisted YouTube link
 
 ---
 
@@ -61,11 +62,11 @@ gymbook/
 
 ## Technology choices
 
-1) **Python 3.12+ / Flask 3.1** – a small micro-framework with a minimal dependency footprint. Every security control is visible in the code rather than hidden inside framework magic. The trade-off is that controls such as CSRF and rate limiting had to be written by hand and tested (see `tests/`), where Django would provide them built in.
-2) **SQLite** – zero-configuration storage suitable for a single-instance deployment. Integrity rules are enforced in the schema as well as in code. For production scale, PostgreSQL would be the swap-in. The data-access layer is isolated in `db.py` to make that switch easier.
-3) **Jinja2** – context-aware auto-escaping protects against XSS by default.
-4) **Werkzeug `scrypt`** – memory-hard password hashing with a per-password salt.
-5) **No client-side JavaScript** – removes a whole class of DOM-XSS risk and allows a strict Content-Security-Policy (`script-src 'self'`, with no inline code).
+- **Python 3.12+ / Flask 3.1** – a small micro-framework with a minimal dependency footprint. Every security control is visible in the code rather than hidden inside framework magic. The trade-off is that controls such as CSRF and rate limiting had to be written by hand and tested (see `tests/`), where Django would provide them built in.
+- **SQLite** – zero-configuration storage suitable for a single-instance deployment. Integrity rules are enforced in the schema as well as in code. For production scale, PostgreSQL would be the swap-in. The data-access layer is isolated in `db.py` to make that switch easier.
+- **Jinja2** – context-aware auto-escaping protects against XSS by default.
+- **Werkzeug `scrypt`** – memory-hard password hashing with a per-password salt.
+- **No client-side JavaScript** – removes a whole class of DOM-XSS risk and allows a strict Content-Security-Policy (`script-src 'self'`, with no inline code).
 
 ## Security controls (mapped to OWASP Top 10:2021)
 
@@ -84,10 +85,10 @@ gymbook/
 
 ## Getting started
 
-Requirements: Python 3.10.
+Requirements: Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/RohitNaikx12/Secure-Web-Development.git && cd gymbook
+git clone <your-repo-url> gymbook && cd gymbook
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
@@ -125,11 +126,11 @@ pip-audit -r requirements.txt   # dependency (SCA) scan
 
 The test suite (`tests/`) covers:
 
-1) **Authentication** – hashing, password policy, lockout, enumeration resistance, session fixation, idle timeout, revocation of other sessions, open-redirect protection
-2) **Access control** – role restrictions for every protected route, object-level ownership (IDOR), mass assignment, immediate effect of role changes
-3) **Injection and XSS** – SQL injection login bypass, UNION injection in search, LIKE wildcard escaping, stored and reflected XSS
-4) **Platform** – CSRF missing/forged tokens, security headers, cache control, 405 on GET deletes, 413 oversized bodies, rate limiting, audit logging
-5) **Business rules** – capacity, double booking, past classes, capacity reduction
+- **Authentication** – hashing, password policy, lockout, enumeration resistance, session fixation, idle timeout, revocation of other sessions, open-redirect protection
+- **Access control** – role restrictions for every protected route, object-level ownership (IDOR), mass assignment, immediate effect of role changes
+- **Injection and XSS** – SQL injection login bypass, UNION injection in search, LIKE wildcard escaping, stored and reflected XSS
+- **Platform** – CSRF missing/forged tokens, security headers, cache control, 405 on GET deletes, 413 oversized bodies, rate limiting, audit logging
+- **Business rules** – capacity, double booking, past classes, capacity reduction
 
 Dynamic testing (DAST) is recommended with OWASP ZAP baseline/active scans against the running app (`python run.py`). Manual checks can be done with Burp Suite (tampering IDs, replaying requests without CSRF tokens).
 
