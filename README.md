@@ -88,7 +88,7 @@ gymbook/
 Requirements: Python 3.10 or newer.
 
 ```bash
-git clone <your-repo-url> gymbook && cd gymbook
+git clone https://github.com/RohitNaikx12/Secure-Web-Development.git  && cd Secure-Web-Development
 python -m venv .venv
 source .venv/bin/activate          
 pip install -r requirements-dev.txt
