@@ -62,11 +62,11 @@ gymbook/
 
 ## Technology choices
 
-- **Python 3.12+ / Flask 3.1** – a small micro-framework with a minimal dependency footprint. Every security control is visible in the code rather than hidden inside framework magic. The trade-off is that controls such as CSRF and rate limiting had to be written by hand and tested (see `tests/`), where Django would provide them built in.
-- **SQLite** – zero-configuration storage suitable for a single-instance deployment. Integrity rules are enforced in the schema as well as in code. For production scale, PostgreSQL would be the swap-in. The data-access layer is isolated in `db.py` to make that switch easier.
-- **Jinja2** – context-aware auto-escaping protects against XSS by default.
-- **Werkzeug `scrypt`** – memory-hard password hashing with a per-password salt.
-- **No client-side JavaScript** – removes a whole class of DOM-XSS risk and allows a strict Content-Security-Policy (`script-src 'self'`, with no inline code).
+1) **Python 3.12+ / Flask 3.1** – a small micro-framework with a minimal dependency footprint. Every security control is visible in the code rather than hidden inside framework magic. The trade-off is that controls such as CSRF and rate limiting had to be written by hand and tested (see `tests/`), where Django would provide them built in.
+2) **SQLite** – zero-configuration storage suitable for a single-instance deployment. Integrity rules are enforced in the schema as well as in code. For production scale, PostgreSQL would be the swap-in. The data-access layer is isolated in `db.py` to make that switch easier.
+3) **Jinja2** – context-aware auto-escaping protects against XSS by default.
+4) **Werkzeug `scrypt`** – memory-hard password hashing with a per-password salt.
+5) **No client-side JavaScript** – removes a whole class of DOM-XSS risk and allows a strict Content-Security-Policy (`script-src 'self'`, with no inline code).
 
 ## Security controls (mapped to OWASP Top 10:2021)
 
@@ -90,7 +90,7 @@ Requirements: Python 3.10 or newer.
 ```bash
 git clone <your-repo-url> gymbook && cd gymbook
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate          
 pip install -r requirements-dev.txt
 
 # Generate a secret key and export it (Windows PowerShell: $env:SECRET_KEY="...")
