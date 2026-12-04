@@ -9,3 +9,11 @@ GymBook is a web application for booking gym classes, Members book places on cla
 | **Member** | Book and cancel class places, view own bookings, edit profile, change password, delete own account |
 | **Trainer** | Create, edit and delete **their own** classes, view attendee lists for their classes |
 | **Admin** | Manage all classes, create users, change roles, activate/deactivate, unlock and delete users, view the audit log |
+
+**CRUD coverage**
+
+| Entity | Create | Read | Update | Delete |
+|--------|--------|------|--------|--------|
+| Classes | Trainer/Admin | Everyone | Owner trainer/Admin | Owner trainer/Admin |
+| Bookings | Member | Member (own), Trainer/Admin (attendees) | Member cancels / re-books | Cascade on class or user deletion |
+| Users | Self-registration, Admin | Self (profile), Admin | Self (name, password), Admin (role, status) | Self, Admin |
