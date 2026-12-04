@@ -17,3 +17,18 @@ GymBook is a web application for booking gym classes, Members book places on cla
 | Classes | Trainer/Admin | Everyone | Owner trainer/Admin | Owner trainer/Admin |
 | Bookings | Member | Member (own), Trainer/Admin (attendees) | Member cancels / re-books | Cascade on class or user deletion |
 | Users | Self-registration, Admin | Self (profile), Admin | Self (name, password), Admin (role, status) | Self, Admin |
+
+## Architecture
+
+```
+Browser (HTML/CSS, no JavaScript)
+   │  HTTPS (in production via reverse proxy)
+   ▼
+Flask application (view layer: Jinja2 templates)
+   ├─ security.py  – CSRF, sessions, RBAC, rate limiting, headers, audit
+   ├─ validators.py – server-side allow-list input validation
+   ├─ auth / classes / bookings / admin blueprints (controller layer)
+   ▼
+db.py data-access layer (parameterised SQL only)
+   ▼
+SQLite database (schema.sql with CHECK, UNIQUE and FOREIGN KEY constraints)
