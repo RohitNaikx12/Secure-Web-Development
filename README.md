@@ -1,6 +1,6 @@
 # GymBook – Secure Gym Class Booking System
 
-GymBook is a web application for booking gym classes, built for the Secure Web Development module (MSc Cybersecurity, National College of Ireland). Members book places on classes, trainers manage their own timetable, and administrators manage users and review security events. Security is treated as a requirement in every phase: requirements, design, implementation and testing.
+GymBook is a web application for booking gym classes, Members book places on classes, trainers manage their own timetable, and administrators manage users and review security events. Security is treated as a requirement in every phase: requirements, design, implementation and testing.
 
 > **Report:** add your report link · **Video:** add your unlisted YouTube link
 
