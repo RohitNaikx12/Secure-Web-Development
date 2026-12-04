@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+instance/
+*.sqlite
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+bandit-report.*

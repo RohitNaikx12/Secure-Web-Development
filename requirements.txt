@@ -1,0 +1,2 @@
+# Runtime dependencies (pinned major/minor to reduce supply-chain drift)
+Flask==3.1.*
