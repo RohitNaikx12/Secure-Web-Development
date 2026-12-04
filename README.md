@@ -32,6 +32,8 @@ Flask application (view layer: Jinja2 templates)
 db.py data-access layer (parameterised SQL only)
    ▼
 SQLite database (schema.sql with CHECK, UNIQUE and FOREIGN KEY constraints)
+```
+```
 
 ## Technology choices
 
