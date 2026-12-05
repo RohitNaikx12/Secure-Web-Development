@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<h1>My bookings</h1>
+{% if bookings %}
+<table>
+  <thead><tr><th>Class</th><th>When</th><th>Where</th><th>Trainer</th><th></th></tr></thead>
+  <tbody>
+  {% for b in bookings %}
+  <tr class="{{ 'past' if b.start_time <= now }}">
+    <td><a href="{{ url_for('classes.detail', class_id=b.class_id) }}">{{ b.title }}</a></td>
+    <td>{{ b.start_time|dt }}</td><td>{{ b.location }}</td><td>{{ b.trainer_name }}</td>
+    <td>{% if b.start_time > now %}
+      <form method="post" action="{{ url_for('bookings.cancel', booking_id=b.id) }}">{{ csrf_field() }}<button class="btn small btn-danger" type="submit">Cancel</button></form>
+    {% else %}<span class="muted">Done</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">You have no bookings. <a href="{{ url_for('classes.list_classes') }}">Browse the timetable</a>.</p>
+{% endif %}
+{% endblock %}
