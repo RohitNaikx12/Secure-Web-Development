@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Timetable{% endblock %}
+{% block content %}
+<div class="row-between">
+  <h1>Upcoming classes</h1>
+  {% if g.user and g.user.role in ('trainer', 'admin') %}<a class="btn" href="{{ url_for('classes.create') }}">+ New class</a>{% endif %}
+</div>
+<form class="search" method="get">
+  <input name="q" value="{{ q }}" maxlength="50" placeholder="Search by class or location">
+  <button class="btn secondary" type="submit">Search</button>
+</form>
+{% if classes %}
+<div class="cards">
+  {% for c in classes %}
+  <article class="card class-card">
+    <h3><a href="{{ url_for('classes.detail', class_id=c.id) }}">{{ c.title }}</a></h3>
+    <p class="muted">{{ c.start_time|dt }} · {{ c.duration_min }} min · {{ c.location }}</p>
+    <p>With {{ c.trainer_name }}</p>
+    {% set left = c.capacity - c.booked %}
+    <p class="spots {{ 'full' if left <= 0 }}">{{ 'Full' if left <= 0 else left ~ ' of ' ~ c.capacity ~ ' places left' }}</p>
+    {% if g.user and g.user.role == 'member' %}
+      {% if c.id in my_bookings %}
+        <span class="tag">Booked</span>
+      {% elif left > 0 %}
+        <form method="post" action="{{ url_for('bookings.book', class_id=c.id) }}">{{ csrf_field() }}<button class="btn small" type="submit">Book</button></form>
+      {% endif %}
+    {% elif not g.user %}
+      <a class="small" href="{{ url_for('auth.login', next=request.path) }}">Log in to book</a>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">No upcoming classes{% if q %} match "{{ q }}"{% endif %}.</p>
+{% endif %}
+{% endblock %}

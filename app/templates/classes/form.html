@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit class' if c else 'New class' }}{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>{{ 'Edit class' if c else 'New class' }}</h1>
+  <form method="post">
+    {{ csrf_field() }}
+    <label>Title <input name="title" value="{{ form.get('title', '') }}" minlength="3" maxlength="100" required></label>
+    <label>Description <textarea name="description" maxlength="1000" rows="4">{{ form.get('description', '') }}</textarea></label>
+    <label>Location <input name="location" value="{{ form.get('location', '') }}" minlength="2" maxlength="80" required></label>
+    <label>Start <input type="datetime-local" name="start_time" value="{{ form.get('start_time', '') }}" required></label>
+    <div class="grid2">
+      <label>Duration (minutes) <input type="number" name="duration_min" min="15" max="240" value="{{ form.get('duration_min', 60) }}" required></label>
+      <label>Capacity <input type="number" name="capacity" min="1" max="100" value="{{ form.get('capacity', 12) }}" required></label>
+    </div>
+    {% if g.user.role == 'admin' %}
+    <label>Trainer
+      <select name="trainer_id" required>
+        {% for t in trainers %}<option value="{{ t.id }}" {{ 'selected' if form.get('trainer_id')|string == t.id|string }}>{{ t.full_name }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    <button class="btn" type="submit">{{ 'Save changes' if c else 'Create class' }}</button>
+  </form>
+</section>
+{% endblock %}

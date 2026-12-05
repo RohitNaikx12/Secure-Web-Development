@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ c.title }}</h1>
+  <p class="muted">{{ c.start_time|dt }} · {{ c.duration_min }} min · {{ c.location }} · with {{ c.trainer_name }}</p>
+  <p class="pre">{{ c.description }}</p>
+  <p><strong>{{ c.booked }}</strong> of {{ c.capacity }} places booked.</p>
+
+  {% if is_past %}
+    <p class="tag">This class has started or finished.</p>
+  {% elif g.user and g.user.role == 'member' %}
+    {% if booking %}
+      <form method="post" action="{{ url_for('bookings.cancel', booking_id=booking.id) }}">{{ csrf_field() }}
+        <button class="btn btn-danger" type="submit">Cancel my booking</button></form>
+    {% elif c.booked < c.capacity %}
+      <form method="post" action="{{ url_for('bookings.book', class_id=c.id) }}">{{ csrf_field() }}
+        <button class="btn" type="submit">Book a place</button></form>
+    {% else %}<p class="spots full">This class is full.</p>{% endif %}
+  {% elif not g.user %}
+    <a class="btn" href="{{ url_for('auth.login', next=request.path) }}">Log in to book</a>
+  {% endif %}
+
+  {% if can_manage %}
+  <div class="actions">
+    <a class="btn secondary" href="{{ url_for('classes.edit', class_id=c.id) }}">Edit</a>
+    <a class="btn secondary" href="{{ url_for('classes.attendees', class_id=c.id) }}">Attendees</a>
+    <form class="inline" method="post" action="{{ url_for('classes.delete', class_id=c.id) }}">{{ csrf_field() }}
+      <button class="btn btn-danger" type="submit">Delete class</button></form>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
