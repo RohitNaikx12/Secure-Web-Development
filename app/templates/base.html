@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GymBook{% endblock %} · GymBook</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">GymBook</a>
+  <nav>
+    <a href="{{ url_for('classes.list_classes') }}">Timetable</a>
+    {% if g.user %}
+      {% if g.user.role == 'member' %}<a href="{{ url_for('bookings.mine') }}">My bookings</a>{% endif %}
+      {% if g.user.role in ('trainer', 'admin') %}<a href="{{ url_for('classes.teaching') }}">{{ 'All classes' if g.user.role == 'admin' else 'My classes' }}</a>{% endif %}
+      {% if g.user.role == 'admin' %}
+        <a href="{{ url_for('admin.users') }}">Users</a>
+        <a href="{{ url_for('admin.audit_log') }}">Audit log</a>
+      {% endif %}
+      <a href="{{ url_for('auth.profile') }}">{{ g.user.full_name }} <span class="role role-{{ g.user.role }}">{{ g.user.role }}</span></a>
+      <form class="inline" method="post" action="{{ url_for('auth.logout') }}">{{ csrf_field() }}<button class="linkbtn" type="submit">Log out</button></form>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">Log in</a>
+      <a class="btn small" href="{{ url_for('auth.register') }}">Join</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash flash-{{ cat }}" role="alert">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>GymBook · Secure Web Development project</footer>
+</body>
+</html>
