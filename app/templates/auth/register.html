@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Create a member account</h1>
+  <form method="post">
+    {{ csrf_field() }}
+    <label>Full name <input name="full_name" value="{{ form.full_name }}" maxlength="80" required autocomplete="name"></label>
+    <label>Email <input type="email" name="email" value="{{ form.email }}" maxlength="254" required autocomplete="email"></label>
+    <label>Password <input type="password" name="password" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+    <label>Confirm password <input type="password" name="confirm_password" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+    <p class="hint">At least 12 characters. A passphrase of several words works well.</p>
+    <button class="btn" type="submit">Register</button>
+  </form>
+</section>
+{% endblock %}

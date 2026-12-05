@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<h1>Your profile</h1>
+<div class="grid2">
+<section class="card">
+  <h2>Details</h2>
+  <p><strong>Email:</strong> {{ g.user.email }}<br><strong>Role:</strong> {{ g.user.role }}<br>
+  <strong>Member since:</strong> {{ g.user.created_at }}</p>
+  <form method="post" action="{{ url_for('auth.profile') }}">
+    {{ csrf_field() }}
+    <label>Full name <input name="full_name" value="{{ g.user.full_name }}" maxlength="80" required></label>
+    <button class="btn" type="submit">Save</button>
+  </form>
+</section>
+<section class="card">
+  <h2>Change password</h2>
+  <form method="post" action="{{ url_for('auth.change_password') }}">
+    {{ csrf_field() }}
+    <label>Current password <input type="password" name="current_password" required autocomplete="current-password"></label>
+    <label>New password <input type="password" name="new_password" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+    <label>Confirm new password <input type="password" name="confirm_password" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+    <button class="btn" type="submit">Change password</button>
+  </form>
+</section>
+</div>
+{% if g.user.role != 'admin' %}
+<section class="card danger">
+  <h2>Delete account</h2>
+  <p>This permanently deletes your account and bookings.</p>
+  <form method="post" action="{{ url_for('auth.delete_account') }}">
+    {{ csrf_field() }}
+    <label>Confirm with your password <input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn btn-danger" type="submit">Delete my account</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}
