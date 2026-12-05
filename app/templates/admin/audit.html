@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<h1>Audit log</h1>
+<p class="muted">Most recent 300 security events.</p>
+<table class="compact">
+  <thead><tr><th>Time (UTC)</th><th>User</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead>
+  <tbody>{% for r in rows %}
+  <tr class="{{ 'warn' if r.action in ('login_failed','account_locked','access_denied','csrf_failure','rate_limited','login_blocked_locked') }}">
+    <td class="nowrap">{{ r.created_at }}</td><td>{{ r.email or (('#' ~ r.user_id) if r.user_id else '—') }}</td>
+    <td>{{ r.action }}</td><td>{{ r.detail }}</td><td>{{ r.ip }}</td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

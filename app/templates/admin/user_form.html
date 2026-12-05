@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}New user{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Create user</h1>
+  <form method="post">
+    {{ csrf_field() }}
+    <label>Full name <input name="full_name" value="{{ form.get('full_name', '') }}" maxlength="80" required></label>
+    <label>Email <input type="email" name="email" value="{{ form.get('email', '') }}" maxlength="254" required></label>
+    <label>Role
+      <select name="role">{% for r in ('member', 'trainer', 'admin') %}<option value="{{ r }}" {{ 'selected' if form.get('role') == r }}>{{ r }}</option>{% endfor %}</select>
+    </label>
+    <label>Initial password <input type="password" name="password" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+    <p class="hint">Share the initial password securely and ask the user to change it after first login.</p>
+    <button class="btn" type="submit">Create user</button>
+  </form>
+</section>
+{% endblock %}
