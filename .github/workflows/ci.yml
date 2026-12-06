@@ -1,0 +1,25 @@
+name: CI - tests and security scans
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Unit and security tests (pytest)
+        run: pytest -q
+      - name: Static analysis (Bandit SAST)
+        run: bandit -r app -ll
+      - name: Dependency vulnerability scan (pip-audit / SCA)
+        run: pip-audit -r requirements.txt
