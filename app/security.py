@@ -16,7 +16,7 @@ from functools import wraps
 
 from flask import (abort, current_app, flash, g, redirect, request, session,
                    url_for)
-from markupsafe import Markup, escape
+from markupsafe import Markup
 
 from .db import execute, query_one
 
@@ -48,8 +48,7 @@ def csrf_token():
 
 
 def csrf_field():
-    return Markup('<input type="hidden" name="csrf_token" value="%s">' % escape(csrf_token()))
-
+    return Markup('<input type="hidden" name="csrf_token" value="{}">').format(csrf_token())
 
 def csrf_protect():
     if request.method in ("POST", "PUT", "PATCH", "DELETE"):
